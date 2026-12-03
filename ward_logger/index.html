@@ -122,7 +122,13 @@ select{font-size:16px;min-height:46px;width:100%;padding:8px 12px;border:1px sol
 .sendbtn.off{background:var(--mute);box-shadow:none;cursor:not-allowed}
 .err{color:var(--red);font-weight:600;min-height:1.5em;margin:10px 0 0}
 details{border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:20px}
-#endBox{margin-top:6px}
+#endBox{margin-top:6px;border:0;border-radius:0;padding:0}
+#endBox>summary{list-style:none;justify-content:center;gap:10px;text-align:center;background:var(--green);color:#fff;font-size:24px;font-weight:800;line-height:1.2;min-height:76px;padding:10px 14px;border-radius:18px;box-shadow:0 4px 0 #00401e}
+#endBox>summary::-webkit-details-marker{display:none}
+#endBox>summary::after{content:"\25BE";font-size:.8em;transition:transform .15s}
+#endBox[open]>summary::after{transform:rotate(180deg)}
+#endBox>summary:active{transform:translateY(2px);box-shadow:0 2px 0 #00401e}
+#endBox[open]>summary{margin-bottom:12px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
@@ -150,7 +156,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
       <button class="int" id="intBtn">Interrupted</button>
       <div class="roll" id="roll" hidden aria-live="polite"></div>
       <details id="endBox">
-        <summary>End of shift: send or copy data</summary>
+        <summary>End of shift</summary>
         <div class="send">
           <a id="sendBtn" class="sendbtn" href="https://forms.cloud.microsoft/e/FKWxPKSfhH" target="_blank" rel="noopener">Copy data &amp; open form</a>
           <p class="note" id="sendInfo"></p>
